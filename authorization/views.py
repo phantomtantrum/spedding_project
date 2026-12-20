@@ -18,7 +18,10 @@ class SignupView(View):
         return JsonResponse({'message': 'Invalid request method'})
 
     def post(self, request, *args, **kwargs):
-        data = json.loads(request.body.decode('utf-8'))
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+        except ValueError:
+            return JsonResponse({'message': 'Bad Form request', 'errors': {'request': ['Invalid JSON']}}, status=400)
         form = self.form_class(data)
         if form.is_valid():
             form.save()
@@ -48,8 +51,8 @@ class CustomLoginView(View):
             username = data.get('username')
             password = data.get('password')
             user = authenticate_user(username, password)
-        except:
-            return JsonResponse({'message': 'Your password or name is incorrect'}, status=200)
+        except Exception:
+            return JsonResponse({'message': 'Your password or name is incorrect'}, status=400)
 
         if user:
             payload = {
@@ -60,7 +63,7 @@ class CustomLoginView(View):
 
             return JsonResponse({'message': 'Login successful', 'token': token}, status=200)
         else:
-            return JsonResponse({'message': 'Invalid login credentials'})
+            return JsonResponse({'message': 'Invalid login credentials'}, status=401)
 
     def get(self, request, *args, **kwargs):
         return JsonResponse({'message': 'Invalid request method'})

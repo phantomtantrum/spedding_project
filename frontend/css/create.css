@@ -13,7 +13,7 @@ body{
     place-items: center;
     margin: 0;
     padding: 0 24px;
-    background-image: url("background.svg");
+    background-image: linear-gradient(to right, #e2e2e2, #c9d6ff);
     background-repeat: no-repeat;
     background-size: cover;
     font-family: "Ubuntu";

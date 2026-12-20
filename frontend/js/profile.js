@@ -30,7 +30,6 @@ function getCookie(name) {
     if (parts.length === 2) return parts.pop().split(';').shift();
 }
 
-console.log(getCookie('token'))
 
 fetch('http://127.0.0.1:8000/get_profile_info/', {
     method: 'POST',
@@ -39,8 +38,8 @@ fetch('http://127.0.0.1:8000/get_profile_info/', {
 })
     .then(response => response.json())
     .then(data => {
-        console.log(data['user_info']);
-        username = document.getElementById('user_info');
-        username.innerHTML = data['user_info'];
+        if (!data['user_info']) return;
+        // Міняємо лише ім'я, щоб не затерти розмітку блоку
+        document.querySelector('#user_info .name').innerText = data['user_info'];
 
     })

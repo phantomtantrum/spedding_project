@@ -1,8 +1,21 @@
-venv
-.db
-__pycache__
-.idea
-migrations
-node_modules
-package-lock.json
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Database
+*.db
+*.sqlite3
+
+# Django
+migrations/
+
+# Node
+node_modules/
 package.json
+package-lock.json
+
+# IDE / OS
+.idea/
+.DS_Store

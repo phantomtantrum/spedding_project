@@ -14,10 +14,11 @@
         <h3>Enter data</h3>
 
         <form class="login-form" id="transaction_form">
-            <input name="amount" type="number" placeholder="Amount" min="1">
-            <input name="date" type="date">
+            <input name="amount" type="number" placeholder="Amount" min="0.01" step="0.01" required>
+            <input name="date" type="date" required>
             <select name="category" id="category">
             </select>
+            <div id="create_error_line" style="color: red"></div>
             <button type="submit">Create Transaction</button>
         </form>
     </div>

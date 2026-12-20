@@ -1,18 +1,24 @@
+var API_URL = 'http://127.0.0.1:8000';
+var token = getCookie('token');
 
-fetch('http://localhost:8000/create_transaction/')
+if (!token) window.location.href = 'login.html';
+
+function showError(message) {
+    document.getElementById('create_error_line').innerText = message;
+}
+
+fetch(API_URL + '/create_transaction/')
     .then(response => response.json())
     .then(data => {
-        console.log(data)
         var transactions = document.getElementById('category');
         transactions.innerHTML = ``
-        for (const transactionId in data['category_list']) {
-            console.log(transactionId);
-            if (data['category_list'].hasOwnProperty(transactionId)) {
-                transactions.innerHTML += `<option value="${data['category_list'][transactionId]['id']}">${data['category_list'][transactionId]['name']}</option>`;
-            }
+        for (const category of data['category_list'] || []) {
+            transactions.innerHTML += `<option value="${category['id']}">${category['name']}</option>`;
         };
+        if (!transactions.options.length) showError('No categories found. Run "python manage.py migrate" on the backend.');
         }
-    );
+    )
+    .catch(error => showError('Server is not available'));
 
 
 document.getElementById('transaction_form').addEventListener('submit', function(el){
@@ -21,18 +27,26 @@ document.getElementById('transaction_form').addEventListener('submit', function(
     var amount = transactionForm.amount.value;
     var date = transactionForm.date.value;
     var categoryId = transactionForm.category.value;
-    var token = getCookie('token');
-    console.log(token)
 
-    fetch('http://localhost:8000/create_transaction/', {
+    fetch(API_URL + '/create_transaction/', {
         method: 'POST',
         headers: {'Content-type': 'application/json'},
         body: JSON.stringify({'token': token, 'amount': amount, 'date': date, 'category': categoryId})
     })
-    .then(response => response.json())
-    .then(data => window.location.href='main.html');
+    .then(response => response.json().then(data => {
+        if (response.status === 201) {
+            window.location.href = 'main.html';
+        } else if (response.status === 401) {
+            window.location.href = 'login.html';
+        } else {
+            // errors: {поле: [повідомлення, ...]}
+            let messages = Object.entries(data['errors'] || {}).map(([field, list]) => `${field}: ${list.join(' ')}`);
+            showError(messages.length ? messages.join('\n') : (data['message'] || 'Transaction was not created'));
+        }
+    }))
+    .catch(error => showError('Server is not available'));
 });
-    
+
 
 
 function getCookie(name) {

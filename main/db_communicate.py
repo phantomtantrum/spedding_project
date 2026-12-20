@@ -1,6 +1,5 @@
 from django.forms.models import model_to_dict
-from main.models import Transaction, TransactionCategory
-from django.contrib.auth.models import User
+from main.models import Transaction, TransactionCategory, User
 
 def get_user_transactions(user_id, date=None):
     if date:
@@ -77,7 +76,3 @@ def get_transaction_categories():
     categories = TransactionCategory.objects.all()
     categories_dict_list = [model_to_dict(category) for category in categories]
     return categories_dict_list
-
-# Викликати функцію та вивести результат
-categories_result = get_transaction_categories()
-print(categories_result)

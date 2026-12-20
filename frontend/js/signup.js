@@ -32,7 +32,9 @@ document.getElementById("form_signup").addEventListener('submit', function(el){
         }
         else {
             let error_line = document.getElementById('signup_error_line')
-            error_line.innerHTML = `${JSON.stringify(data['errors'])}`
+            // errors: {поле: [повідомлення, ...]} -> по одному рядку на повідомлення
+            let messages = Object.values(data['errors'] || {}).flat();
+            error_line.innerText = messages.length ? messages.join('\n') : (data['message'] || 'Sign up failed');
         }
     })
 }) 
@@ -59,7 +61,7 @@ document.getElementById("form_signin").addEventListener('submit', function(el){
 
         else {
             let error_line = document.getElementById('signin_error_line')
-            error_line.innerHTML = `${data['errors']}`
+            error_line.innerText = data['message'] || 'Sign in failed';
         }
     })
 }) 
@@ -68,10 +70,10 @@ document.getElementById("form_signin").addEventListener('submit', function(el){
 function setCookie(name, value, daysToLive){
     var date = new Date();
     date.setTime(date.getTime() + daysToLive * 24 * 60 * 60 * 1000);
-    var expires = `expires=${date.toUTCString}`;
+    var expires = `expires=${date.toUTCString()}`;
     document.cookie = `${name}=${value}; ${expires}; path=/`;
 }
 
 function deleteCookie(name){
-    setCookie(name, null, null);
+    setCookie(name, '', -1);
 }

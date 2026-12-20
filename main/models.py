@@ -14,6 +14,19 @@ class User(AbstractUser):
         super(User, self).save(*args, **kwargs)
 
 
+# Категорії, які створюються автоматично після migrate, якщо таблиця порожня.
+# Усі категорії, крім INCOME_CATEGORY_ID, вважаються витратами (сума зберігається з мінусом).
+INCOME_CATEGORY_ID = 6
+DEFAULT_CATEGORIES = {
+    1: 'Food',
+    2: 'Transport',
+    3: 'Entertainment',
+    4: 'Health',
+    5: 'Other',
+    INCOME_CATEGORY_ID: 'Income',
+}
+
+
 class TransactionCategory(models.Model):
     name = models.CharField(max_length=100)
 
